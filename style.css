@@ -1,0 +1,383 @@
+/* Definições de Cores e Fontes */
+:root {
+    /* O seletor ':root' define variáveis CSS globais. */
+    --blue-top: #00BFFF; /* Sky Blue (Azul Claro do Topo) */
+    --blue-bottom: #191970; /* Midnight Blue (Azul Escuro do Hero) */
+    --text-color: white;
+    --secondary-blue: #2F4F8C; /* Azul sólido para a transição e fundo da seção 2 */
+    --footer-blue: #102040; /* Azul escuro do footer/final da seção Como Jogar */
+}
+
+/* Base e Estilos Globais */
+body {
+    /* Estilos aplicados ao corpo inteiro do documento. */
+    margin: 0;
+    /* Remove margens padrão do corpo. */
+    padding: 0;
+    /* Remove preenchimento padrão do corpo. */
+    
+    /* 1. DEGRADÊ INTEGRADO: Vai do azul claro (topo) até o azul escuro (footer) */
+    background: linear-gradient(
+        /* Define um fundo com degradê linear. */
+        180deg, 
+        /* Direção do degradê: de cima para baixo. */
+        var(--blue-top) 0%,           /* Começa no azul claro no topo (0%). */
+        var(--blue-bottom) 50vh,      /* Alcança o azul escuro na altura de 50% da viewport (fim do Hero). */
+        var(--secondary-blue) 100vh,  /* Transiciona para o azul sólido na altura de 100% da viewport (início das Notícias). */
+        var(--secondary-blue) 150vh,  /* Mantém o azul sólido até 150% da viewport. */
+        var(--footer-blue) 250vh      /* Transiciona para um azul mais escuro no final. */
+    );
+    /* O background-attachment: fixed é opcional, mas dá um efeito elegante */
+    background-attachment: fixed; 
+    /* Fixa o degradê no fundo da viewport para criar um efeito de paralaxe/imersão. */
+    
+    min-height: 100vh;
+    /* Garante que o corpo tenha pelo menos a altura da viewport. */
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; 
+    /* Define a fonte principal. */
+    color: var(--text-color);
+    /* Define a cor do texto padrão. */
+    display: flex;
+    /* Define o corpo como um contêiner flexível. */
+    flex-direction: column;
+    /* Empilha o conteúdo (header, main, sections) em coluna. */
+    /* Correção para rolagem */
+    overflow-x: hidden; 
+    /* Impede rolagem horizontal indesejada. */
+    scroll-behavior: smooth;
+    /* Ativa a rolagem suave ao clicar em links âncora (duplicado do HTML, mas garante a funcionalidade). */
+}
+
+a {
+    /* Estiliza todos os links. */
+    text-decoration: none;
+    /* Remove o sublinhado padrão dos links. */
+    color: var(--text-color);
+    /* Define a cor do link. */
+}
+
+/* ------------------- HEADER / NAVEGAÇÃO ------------------- */
+.header {
+    /* Estilos do cabeçalho. */
+    display: flex;
+    /* Usa Flexbox para organizar os itens internos. */
+    justify-content: space-between;
+    /* Distribui espaço entre o logo, navegação e login. */
+    align-items: center;
+    /* Centraliza os itens verticalmente. */
+    padding: 20px 40px;
+    /* Define preenchimento interno. */
+    width: 100%;
+    /* Ocupa a largura total. */
+    box-sizing: border-box;
+    /* Garante que padding e border não aumentem a largura total. */
+    position: sticky; 
+    /* Torna o cabeçalho 'pegajoso' (sticky). */
+    top: 0;
+    /* Fica fixo no topo da tela durante a rolagem. */
+    background-color: rgba(25, 25, 112, 0.9); /* Fundo sutilmente escuro */
+    /* Fundo semi-transparente para o efeito 'sticky'. */
+    z-index: 100; 
+    /* Garante que o header fique acima de outros elementos. */
+}
+
+.logo {
+    /* Estilos do texto do logotipo. */
+    font-size: 24px;
+    letter-spacing: 2px;
+    
+    /* Espaçamento entre letras. */
+}
+
+.navbar a {
+    /* Estilos dos links dentro da barra de navegação. */
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+.login-box {
+    /* Estilos da caixa de login/botão. */
+    background-color: rgba(0, 0, 0, 0.1); 
+    /* Fundo preto semi-transparente. */
+    padding: 0 40px 0 60px; 
+    /* Preenchimento assimétrico para dar mais destaque. */
+    height: 60px;
+    /* Altura fixa. */
+    margin: -20px -40px -20px 0; 
+    /* Margens negativas para estender a caixa de login até as bordas do header. */
+    display: flex;
+    align-items: center;
+    /* Centraliza o link 'LOGIN' verticalmente. */
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    /* Linha divisória sutil à esquerda. */
+}
+
+/* ------------------- SEÇÃO 1: HERO ------------------- */
+.hero-section {
+    /* Estilos da seção de destaque (Hero). */
+    flex-grow: 1;
+    /* Permite que a seção ocupe o espaço restante na coluna. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Centraliza o conteúdo (título e imagem) vertical e horizontalmente. */
+    position: relative;
+    /* Ponto de referência para posicionamento absoluto de elementos internos. */
+    
+    /* Aumente este valor, se necessário. 25vh pode ser pouco para algumas resoluções */
+    padding-bottom: 10vh; 
+    /* Preenchimento na parte inferior, ajustado pela altura da viewport. */
+    font-family: Sedgwick Ave Display;
+    font-size: 30px;
+}
+
+/* Título Principal com Efeito de Contorno (CLAMPS para harmonia) */
+.main-title {
+    /* Estilos do título principal. */
+    position: relative;
+    font-size: clamp(40px, 8vw, 90px); 
+    /* Usa 'clamp()' para definir um tamanho de fonte responsivo: mínimo de 40px, preferencialmente 8% da largura da viewport, máximo de 90px. */
+    margin: 0;
+    padding-bottom: 25vh; 
+    /* Grande preenchimento na parte inferior (empurra o título para cima). */
+    letter-spacing: 5px;
+    text-align: center;
+    z-index: 5; 
+
+    /* Efeito de Contorno (Outline) */
+    color: var(--text-color);
+    text-shadow:
+        /* Múltiplas sombras de texto para simular o efeito de contorno/outline ciano/aqua. */
+        -3px -3px 0 var(--outline-color), 3px -3px 0 var(--outline-color),
+        -3px 3px 0 var(--outline-color), 3px 3px 0 var(--outline-color),
+        -6px 0 0 var(--outline-color), 6px 0 0 var(--outline-color),
+        0 -6px 0 var(--outline-color), 0 6px 0 var(--outline-color),
+        /* Sombra final para profundidade. */
+        10px 10px 5px rgba(0, 0, 0, 0.3);
+}
+
+.bottom-info {
+    /* Estilos para um bloco de informação opcional no rodapé da seção Hero. */
+    position: absolute;
+    bottom: 20px;
+    /* Posiciona 20px acima da borda inferior da seção Hero. */
+    font-size: 24px;
+    letter-spacing: 3px;
+    z-index: 5;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------- SEÇÃO 2: NOTÍCIAS ------------------- */
+.news-section {
+    /* Estilos da seção de Notícias. */
+    /* Fundo controlado pelo body (degradê) */
+    padding: 100px 40px;
+    /* Preenchimento interno. */
+    text-align: center;
+    border-top: 5px solid var(--outline-color); 
+    /* Linha divisória com a cor de contorno. */
+}
+
+.section-title {
+    /* Estilos do título secundário da seção. */
+    font-size: clamp(30px, 4vw, 45px);
+    /* Tamanho responsivo. */
+    color: var(--text-color);
+    margin-bottom: 60px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Layout Grid com Proporção 1:1 */
+.news-grid-container {
+    /* Contêiner que usa Grid Layout. */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais (harmonia) */
+    /* Define duas colunas de tamanho flexível (1fr). */
+    gap: 20px; 
+    /* Espaçamento entre as células da grid. */
+    max-width: 1200px; 
+    /* Largura máxima centralizada. */
+    margin: 0 auto;
+    /* Centraliza o contêiner horizontalmente. */
+    align-items: stretch;
+    /* Garante que os itens se estiquem para preencher a altura. */
+}
+
+.small-cards-wrapper {
+    /* Wrapper para os 4 cards pequenos, também usa Grid. */
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    /* Duas colunas para os cards pequenos. */
+    gap: 20px; 
+}
+
+.news-card {
+    /* Estilos dos cards de notícia. */
+    /* Ajuste de harmonia: Fundo semi-transparente mais escuro */
+    background-color: rgba(60, 80, 120, 0.6); 
+    border-radius: 20px; 
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Centraliza o conteúdo do card. */
+    min-height: 150px;
+    border: 3px solid rgba(0, 255, 255, 0.3);
+    /* Borda ciano/aqua sutil. */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.news-card h3 {
+    /* Estilos do título dentro do card. */
+    /* Ajuste de harmonia: Cor de texto mais clara */
+    color: #CCCCFF; 
+    font-size: clamp(16px, 2.5vw, 24px); 
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5); 
+    text-align: center;
+}
+
+/* Card Grande */
+.large-card {
+    /* Estilos específicos para o card grande. */
+    grid-row: span 2; /* Faz o card grande ocupar 2 linhas de altura (harmonia) */
+    min-height: unset; 
+    aspect-ratio: unset;
+    /* Remove restrições de altura/aspecto definidas em outros lugares. */
+}
+
+/* ------------------- SEÇÃO 3: COMO JOGAR ------------------- */
+.howto-section {
+    /* Estilos da seção Como Jogar. */
+    /* Fundo também controlado pelo body (degradê) */
+    background-color: var(--footer-blue); /* Cor sólida final para garantir o final da página */
+    /* Aplica a cor do rodapé para garantir que o final do conteúdo tenha o fundo escuro. */
+    padding: 100px 40px;
+    text-align: center;
+    border-top: 5px solid var(--outline-color); 
+    /* Linha divisória no topo. */
+}
+
+.howto-title {
+    /* Estilos do título da seção Como Jogar. */
+    font-size: clamp(40px, 5vw, 65px); 
+    margin-bottom: 80px; 
+    letter-spacing: 5px;
+    line-height: 1.1;
+}
+
+/* Efeito de Texto para o Título "COMO JOGAR" */
+.howto-title span {
+    /* Estilos aplicados aos elementos span dentro do título. */
+    display: inline-block;
+    color: var(--text-color);
+    text-shadow:
+        /* Aplica o efeito de contorno de forma similar ao .main-title. */
+        -2px -2px 0 var(--outline-color), 2px -2px 0 var(--outline-color),
+        -2px 2px 0 var(--outline-color), 2px 2px 0 var(--outline-color),
+        4px 4px 3px rgba(0, 0, 0, 0.5);
+}
+
+.step-text {
+    /* Estilos para o texto 'COMO JOGAR NA'. */
+    padding: 10px 20px;
+    margin-right: 20px;
+}
+
+.server-name-small {
+    /* Estilos para o texto 'ROLEPLAY'. */
+    display: block; 
+    /* Força a quebra de linha. */
+    font-size: 4vw; 
+    margin-top: -10px; 
+    /* Ajusta para encaixar mais perto da linha de cima. */
+}
+
+.question-mark {
+    /* Estilos para o ponto de interrogação. */
+    margin-left: 10px;
+}
+
+/* Cartões de Passos (Flexbox) */
+.steps-container {
+    /* Contêiner que usa Flexbox para organizar os cartões de passos. */
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    /* Espaçamento entre os cartões. */
+    max-width: 1000px;
+    width: 100%;
+}
+
+.step-card {
+    /* Estilos dos cartões de passo. */
+    background-color: rgba(255, 255, 255, 0.1); 
+    /* Fundo branco semi-transparente. */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    flex: 1;
+    /* Permite que todos os cartões tenham largura igual e ocupem o espaço disponível. */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+.step-card h2 {
+    /* Estilos do título 'PASSO X'. */
+    color: var(--outline-color); 
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.step-card p {
+    /* Estilos do parágrafo de descrição. */
+    color: var(--text-color);
+    font-family: Arial, sans-serif; 
+    /* Usa uma fonte mais legível para o corpo do texto. */
+}
+
+/* ------------------- RESPONSIVIDADE GERAL ------------------- */
+@media (max-width: 900px) {
+    /* Media query: regras aplicadas quando a largura da tela for menor ou igual a 900px. */
+    /* Notícias: Transforma o layout em 1 coluna principal */
+    .news-grid-container {
+        grid-template-columns: 1fr; 
+        /* Altera o grid para uma única coluna. */
+    }
+    
+    .large-card {
+        grid-row: span 1; 
+        /* O card grande agora ocupa apenas 1 linha. */
+        min-height: 300px; 
+    }
+}
+
+@media (max-width: 600px) {
+    /* Media query: regras aplicadas quando a largura da tela for menor ou igual a 600px. */
+    .header {
+        padding: 15px 20px;
+    }
+    .navbar {
+        display: none; 
+        /* Esconde o menu de navegação principal para telas muito pequenas. */
+    }
+    .login-box {
+        margin: -15px -20px -15px 0;
+    }
+
+    /* Notícias: Cards pequenos ficam em 1 coluna */
+    .small-cards-wrapper {
+        grid-template-columns: 1fr;
+        /* Altera os cards pequenos para uma única coluna empilhada. */
+    }
+    
+    /* Como Jogar: Passos empilhados */
+    .steps-container {
+        flex-direction: column; 
+        /* Empilha os cartões de passo verticalmente. */
+        max-width: 400px;
+    }
+}
